@@ -1,0 +1,284 @@
+table Fact_Sales
+	lineageTag: 49adca6d-4836-a6ec-1103-1d163c46e74a
+
+	measure 'Total Sales' = SUM(Fact_Sales[Sales])
+		formatString: $#,##0
+		lineageTag: 0b1687f1-81ff-8e78-a2d6-df19bb3adad6
+
+	measure 'Total Profit' = SUM(Fact_Sales[Profit])
+		formatString: $#,##0;-$#,##0
+		lineageTag: 5b88f2eb-d776-a87f-12ad-0ef1e1481365
+
+	measure 'Total Quantity' = SUM(Fact_Sales[Quantity])
+		formatString: #,##0
+		lineageTag: 9688f22f-8494-06d7-ca79-a8077c6254e1
+
+	measure 'Average Discount' = AVERAGE(Fact_Sales[Discount])
+		formatString: 0.0%
+		lineageTag: 81ab3aa4-f05d-a392-5aa9-6175111d19c1
+
+	measure 'Profit Margin' = DIVIDE([Total Profit], [Total Sales])
+		formatString: 0.00%
+		lineageTag: 85a8a986-a0ac-3643-6244-6809f07ff79e
+
+	measure 'Order Count' = DISTINCTCOUNT(Fact_Sales[Order ID])
+		formatString: #,##0
+		lineageTag: 094222d9-66a4-23bc-afbb-e1926cedc174
+
+	measure 'Average Shipping Days' = AVERAGE(Fact_Sales[Shipping Days])
+		formatString: 0.0
+		lineageTag: 81cfaec1-48f5-d7e9-6ffe-98ca9fbf8353
+
+	measure 'Order Lines' = SUM(Fact_Sales[Line Count])
+		formatString: #,##0
+		lineageTag: 6a83c7eb-f5c0-e9e9-1409-aeb46b324c9a
+
+	measure 'Loss Lines' = SUM(Fact_Sales[Loss Flag])
+		formatString: #,##0
+		lineageTag: 23d838f6-91f0-816b-f4f1-9b28c797a8d2
+
+	measure 'Loss Rate' = DIVIDE([Loss Lines], [Order Lines])
+		formatString: 0.0%
+		lineageTag: 8db180a1-7fa9-bd58-99e0-1592befa3424
+
+	measure 'Total Loss' = CALCULATE(SUM(Fact_Sales[Profit]), Fact_Sales[Loss Flag] = 1)
+		formatString: $#,##0;-$#,##0
+		lineageTag: 95521fb3-6028-51c9-7f91-c3d65cb87bd8
+
+	measure 'Customer Count' = DISTINCTCOUNT(Fact_Sales[Customer Key])
+		formatString: #,##0
+		lineageTag: cfb779cc-47d0-42ad-902a-4e571f658b86
+
+	measure 'Avg Order Value' = DIVIDE([Total Sales], [Order Count])
+		formatString: $#,##0
+		lineageTag: 4d78975d-7881-2655-c49a-5db9553161de
+
+	measure 'Avg Profit per Line' = AVERAGE(Fact_Sales[Profit])
+		formatString: $#,##0.00;-$#,##0.00
+		lineageTag: 8bbe7452-7eb7-436d-a3fa-07b9383f7d97
+
+	measure 'Line Share' = DIVIDE([Order Lines], CALCULATE([Order Lines], ALLSELECTED(Dim_ShipMode[Ship Mode])))
+		formatString: 0.0%
+		lineageTag: 9b1c1833-a53a-4945-d75a-1ef757d4598a
+
+	measure 'Sales 2017 vs 2016 %' = DIVIDE( CALCULATE([Total Sales], Dim_Date[Year]=2017) - CALCULATE([Total Sales], Dim_Date[Year]=2016), CALCULATE([Total Sales], Dim_Date[Year]=2016) )
+		formatString: 0.0%;-0.0%
+		lineageTag: 3e3a1acf-1c05-ed70-f58f-a9857ee695ab
+
+	measure 'Profit 2017 vs 2016 %' = DIVIDE( CALCULATE([Total Profit], Dim_Date[Year]=2017) - CALCULATE([Total Profit], Dim_Date[Year]=2016), CALCULATE([Total Profit], Dim_Date[Year]=2016) )
+		formatString: 0.0%;-0.0%
+		lineageTag: a9b43d2e-c720-f244-bbfb-b38dd3924b6c
+
+	measure 'Sales PY' = CALCULATE([Total Sales], SAMEPERIODLASTYEAR(Dim_Date[Date]))
+		formatString: $#,##0
+		lineageTag: 226f01f8-52f5-492f-b3f4-5b3937a957b9
+
+	measure 'Sales YoY %' = DIVIDE([Total Sales] - [Sales PY], [Sales PY])
+		formatString: 0.0%;-0.0%
+		lineageTag: 2bcf8135-d2c3-4682-9f1a-d9607c0a6ee9
+
+	measure 'Profit PY' = CALCULATE([Total Profit], SAMEPERIODLASTYEAR(Dim_Date[Date]))
+		formatString: $#,##0
+		lineageTag: 09171432-fb42-4707-a43d-8457341e83cd
+
+	measure 'Profit YoY %' = DIVIDE([Total Profit] - [Profit PY], [Profit PY])
+		formatString: 0.0%;-0.0%
+		lineageTag: 570d38e2-d704-404d-a0b0-8c41d7592775
+
+	measure 'Sales Previous Year (2016)' = CALCULATE([Total Sales], Dim_Date[Year] = 2016)
+		formatString: $#,##0
+		lineageTag: 0fcd805d-6f30-4422-8ee9-433178771492
+
+	measure 'Profit Gain' = IF ( [Total Profit] >= 0, [Total Profit] )
+		formatString: $#,##0;-$#,##0
+		lineageTag: 5b1f2f16-ef5c-4cca-9920-6a81e39fe264
+
+	measure 'Profit Loss' = IF ( [Total Profit] < 0, [Total Profit] )
+		formatString: $#,##0;-$#,##0
+		lineageTag: ba2fd33d-3b28-4097-9cb0-ea6a28fc1f22
+
+	column 'Sales Key'
+		dataType: int64
+		lineageTag: cc0b08ca-1c9c-effe-790b-df6a83c5246a
+		summarizeBy: count
+		sourceColumn: Sales Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order ID'
+		dataType: string
+		lineageTag: 74f14341-c24d-6a18-a26c-14c9a2fccc0a
+		summarizeBy: none
+		sourceColumn: Order ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Date Key'
+		dataType: int64
+		lineageTag: 465b94e3-c14d-e94b-ccc2-689a455d7780
+		summarizeBy: none
+		sourceColumn: Order Date Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ship Date Key'
+		dataType: int64
+		lineageTag: 41787b8f-2b0d-bc74-07b0-613915c2efc5
+		summarizeBy: count
+		sourceColumn: Ship Date Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Key'
+		dataType: int64
+		lineageTag: c01967e0-7a98-4799-feae-733afd12d050
+		summarizeBy: none
+		sourceColumn: Customer Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Key'
+		dataType: int64
+		lineageTag: 34b13550-ce07-eb95-5196-2cb3ffce1bbf
+		summarizeBy: none
+		sourceColumn: Product Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Geography Key'
+		dataType: int64
+		lineageTag: 5c6e2c37-bb5e-1427-eb49-bedcabf01a71
+		summarizeBy: none
+		sourceColumn: Geography Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ShipMode Key'
+		dataType: int64
+		lineageTag: 6369b499-2426-2cf5-ab32-084c090b62aa
+		summarizeBy: none
+		sourceColumn: ShipMode Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sales
+		dataType: double
+		lineageTag: c98aceb1-3e84-4f67-599f-b1752f530cd9
+		summarizeBy: sum
+		sourceColumn: Sales
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		lineageTag: dc0c4250-ef3b-25ae-6c1f-967fe3c63e47
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Discount
+		dataType: double
+		lineageTag: b6f0318e-3754-55c2-6726-322de1fb088b
+		summarizeBy: sum
+		sourceColumn: Discount
+
+		annotation SummarizationSetBy = Automatic
+
+	column Profit
+		dataType: double
+		lineageTag: bdd6f0ad-e499-0f7c-cd99-3e100c4ff051
+		summarizeBy: sum
+		sourceColumn: Profit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Shipping Days'
+		dataType: double
+		lineageTag: 18fb3f39-b7b9-49c8-412b-08d437e515ac
+		summarizeBy: sum
+		sourceColumn: Shipping Days
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Loss Flag'
+		dataType: int64
+		lineageTag: af140fd8-f9a8-a169-7db9-d689a69c79e4
+		summarizeBy: sum
+		sourceColumn: Loss Flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Outlier Flag'
+		dataType: int64
+		lineageTag: 93b68f49-81f9-ccfa-5250-5b7f4323db00
+		summarizeBy: sum
+		sourceColumn: Outlier Flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Discount Band'
+		dataType: string
+		lineageTag: 80f15bd6-f7ad-3524-72c1-d28090709c53
+		summarizeBy: none
+		sourceColumn: Discount Band
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Log Sales'
+		dataType: double
+		lineageTag: 6c163b48-dc74-90fb-356d-089c899c4d1e
+		summarizeBy: sum
+		sourceColumn: Log Sales
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Line Count'
+		dataType: int64
+		lineageTag: 2109d98d-3b46-09d4-3039-d565082d2b80
+		summarizeBy: sum
+		sourceColumn: Line Count
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 57908c66-eb86-86d8-51bc-642d1b8eab6b
+		summarizeBy: none
+		sourceColumn: Order Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_Sales = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:/Users/LENOVO LOQ/Apps/games/powerBI/PowerBI/data/Fact_Sales.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {
+				        {"Sales Key", Int64.Type},
+				        {"Order ID", type text},
+				        {"Order Date Key", Int64.Type},
+				        {"Ship Date Key", Int64.Type},
+				        {"Customer Key", Int64.Type},
+				        {"Product Key", Int64.Type},
+				        {"Geography Key", Int64.Type},
+				        {"ShipMode Key", Int64.Type},
+				        {"Sales", type number},
+				        {"Quantity", Int64.Type},
+				        {"Discount", type number},
+				        {"Profit", type number},
+				        {"Shipping Days", type number},
+				        {"Loss Flag", Int64.Type},
+				        {"Outlier Flag", Int64.Type},
+				        {"Discount Band", type text},
+				        {"Log Sales", type number},
+				        {"Line Count", Int64.Type},
+				        {"Order Date", type date}
+				    })
+				in
+				    Typed
+
