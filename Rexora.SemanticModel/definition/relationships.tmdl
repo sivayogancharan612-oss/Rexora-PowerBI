@@ -1,0 +1,25 @@
+relationship 'Fact_Sales_Customer Key_Dim_Customer'
+	fromColumn: Fact_Sales.'Customer Key'
+	toColumn: Dim_Customer.'Customer Key'
+
+relationship 'Fact_Sales_Product Key_Dim_Product'
+	fromColumn: Fact_Sales.'Product Key'
+	toColumn: Dim_Product.'Product Key'
+
+relationship 'Fact_Sales_Geography Key_Dim_Geography'
+	fromColumn: Fact_Sales.'Geography Key'
+	toColumn: Dim_Geography.'Geography Key'
+
+relationship 'Fact_Sales_ShipMode Key_Dim_ShipMode'
+	fromColumn: Fact_Sales.'ShipMode Key'
+	toColumn: Dim_ShipMode.'ShipMode Key'
+
+relationship 'Fact_Sales_Order Date Key_Dim_Date'
+	fromColumn: Fact_Sales.'Order Date Key'
+	toColumn: Dim_Date.'Date Key'
+
+relationship 'Fact_Sales_Ship Date Key_Dim_Date'
+	isActive: false
+	fromColumn: Fact_Sales.'Ship Date Key'
+	toColumn: Dim_Date.'Date Key'
+

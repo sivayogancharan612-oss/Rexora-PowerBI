@@ -1,0 +1,13 @@
+Feature,Importance
+Discount,0.7512
+Category: Office Supplies,0.0614
+Sales,0.049
+Sub-Category: Storage,0.0466
+Sub-Category: Supplies,0.0242
+Sub-Category: Phones,0.0143
+Quantity,0.0096
+Sub-Category: Furnishings,0.007
+Sub-Category: Fasteners,0.0059
+Order month: December,0.0031
+Ship mode: Standard Class,0.003
+Sub-Category: Copiers,0.0029

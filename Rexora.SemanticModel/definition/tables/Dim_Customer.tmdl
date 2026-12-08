@@ -1,0 +1,68 @@
+table Dim_Customer
+	lineageTag: e8f5eff2-0d9e-73ef-1be6-62ae58150d31
+
+	column 'Customer Key'
+		dataType: int64
+		isKey
+		lineageTag: 51d5ff09-5fc4-cf43-e39a-53cac8c06aed
+		sourceColumn: Customer Key
+
+	column 'Customer ID'
+		dataType: string
+		lineageTag: dc2772d8-1c78-7a7c-d242-28be79bc11d7
+		sourceColumn: Customer ID
+
+	column 'Customer Name'
+		dataType: string
+		lineageTag: fb08ce8b-1b2f-c39a-6b73-a199316fb5f2
+		sourceColumn: Customer Name
+
+	column Segment
+		dataType: string
+		lineageTag: bbe891df-bb77-19db-d021-4d4ac494b490
+		sourceColumn: Segment
+
+	column City
+		dataType: string
+		lineageTag: af54a11f-64de-6c08-bf48-9d636bce5766
+		sourceColumn: City
+
+	column State
+		dataType: string
+		lineageTag: 4451bf4c-8e10-616d-a489-a0eae893dc34
+		sourceColumn: State
+
+	column Region
+		dataType: string
+		lineageTag: 632d2edb-6098-3fe5-b9e9-75f5afb10763
+		sourceColumn: Region
+
+	hierarchy 'Customer Hierarchy'
+		lineageTag: c6cb0cfe-b5ea-4514-a50c-37c7be332a4e
+
+		level Segment
+			lineageTag: 01a7a321-4e91-4146-a468-05c2350d9adc
+			column: Segment
+
+		level 'Customer Name'
+			lineageTag: deb4f1f4-bbaf-4186-b59d-f834af81b014
+			column: 'Customer Name'
+
+	partition Dim_Customer = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:/Users/LENOVO LOQ/Apps/games/powerBI/PowerBI/data/Dim_Customer.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {
+				        {"Customer Key", Int64.Type},
+				        {"Customer ID", type text},
+				        {"Customer Name", type text},
+				        {"Segment", type text},
+				        {"City", type text},
+				        {"State", type text},
+				        {"Region", type text}
+				    })
+				in
+				    Typed
+

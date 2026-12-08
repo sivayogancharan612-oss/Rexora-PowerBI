@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Rexora"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9c2eab8b-0d94-4385-9c63-24f33b7c2ab0"
+  }
+}

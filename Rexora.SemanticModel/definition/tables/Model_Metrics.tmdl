@@ -1,0 +1,60 @@
+table Model_Metrics
+	lineageTag: 95ed4e22-25d3-7c20-a3c7-d0011352906b
+
+	column Model
+		dataType: string
+		lineageTag: cd340963-d232-8525-cf5f-e9cc870b742b
+		sourceColumn: Model
+
+	column accuracy
+		dataType: double
+		formatString: 0.0000
+		lineageTag: e8256477-6e4b-5f70-8d45-dbdd94146763
+		sourceColumn: accuracy
+
+	column precision_loss_class
+		dataType: double
+		formatString: 0.0000
+		lineageTag: a0540e16-7de1-77cd-5c41-ef36c2e67ea7
+		sourceColumn: precision_loss_class
+
+	column recall_loss_class
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 6fb862ed-9ba1-8b42-554e-18494fef5c53
+		sourceColumn: recall_loss_class
+
+	column f1_loss_class
+		dataType: double
+		formatString: 0.0000
+		lineageTag: b932fc51-4858-210b-ba7b-a037e7789d67
+		sourceColumn: f1_loss_class
+
+	column best_params
+		dataType: string
+		lineageTag: a0e5b35e-25d2-665e-6343-f0cd0083d483
+		sourceColumn: best_params
+
+	column confusion_matrix
+		dataType: string
+		lineageTag: ebaea6f6-beed-bafb-9834-22cf9dddbee9
+		sourceColumn: confusion_matrix
+
+	partition Model_Metrics = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:/Users/LENOVO LOQ/Apps/games/powerBI/PowerBI/data/Model_Metrics.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {
+				        {"Model", type text},
+				        {"accuracy", type number},
+				        {"precision_loss_class", type number},
+				        {"recall_loss_class", type number},
+				        {"f1_loss_class", type number},
+				        {"best_params", type text},
+				        {"confusion_matrix", type text}
+				    })
+				in
+				    Typed
+

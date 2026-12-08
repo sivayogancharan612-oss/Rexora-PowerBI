@@ -1,0 +1,70 @@
+table Dim_Geography
+	lineageTag: 416c7984-09c2-cb9f-afa9-8ca27224d0e6
+
+	column 'Geography Key'
+		dataType: int64
+		isKey
+		lineageTag: fc32fd57-871f-3110-99cd-8d570b38a76a
+		sourceColumn: Geography Key
+
+	column Country
+		dataType: string
+		lineageTag: 7facddb7-0bfc-27f4-50a7-7179dbf12d0a
+		dataCategory: Country
+		sourceColumn: Country
+
+	column Region
+		dataType: string
+		lineageTag: cb69e760-f55c-4e39-6437-c7e5f16d77be
+		sourceColumn: Region
+
+	column State
+		dataType: string
+		lineageTag: d5743c3c-daaa-967a-eeab-bbd11b0ede9c
+		dataCategory: StateOrProvince
+		sourceColumn: State
+
+	column City
+		dataType: string
+		lineageTag: 35f99468-8361-1042-a9c6-c1e71ab8aa45
+		dataCategory: City
+		sourceColumn: City
+
+	column 'Postal Code'
+		dataType: string
+		lineageTag: 980a7be6-97e4-3add-26d4-67f5873a45d2
+		dataCategory: PostalCode
+		sourceColumn: Postal Code
+
+	hierarchy 'Geography Hierarchy'
+		lineageTag: ddc3f201-8cc2-407d-8aa3-997066c28b04
+
+		level Region
+			lineageTag: 4819aa94-a522-4055-b7c8-de958fbc4c79
+			column: Region
+
+		level State
+			lineageTag: cb0b7833-0c2c-4c74-9a5e-56e31fa3ecd4
+			column: State
+
+		level City
+			lineageTag: b58a1a93-6430-4bcc-87f1-6bd44692d419
+			column: City
+
+	partition Dim_Geography = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:/Users/LENOVO LOQ/Apps/games/powerBI/PowerBI/data/Dim_Geography.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {
+				        {"Geography Key", Int64.Type},
+				        {"Country", type text},
+				        {"Region", type text},
+				        {"State", type text},
+				        {"City", type text},
+				        {"Postal Code", type text}
+				    })
+				in
+				    Typed
+

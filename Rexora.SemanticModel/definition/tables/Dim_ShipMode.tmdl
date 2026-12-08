@@ -1,0 +1,27 @@
+table Dim_ShipMode
+	lineageTag: e2eb1cf3-c9ec-9615-8e6c-95dbcfde0c9c
+
+	column 'ShipMode Key'
+		dataType: int64
+		isKey
+		lineageTag: 8a3bea5e-0dff-97b4-468d-5cd05428043e
+		sourceColumn: ShipMode Key
+
+	column 'Ship Mode'
+		dataType: string
+		lineageTag: 3f966274-5b9d-d296-287c-409eb705bb3d
+		sourceColumn: Ship Mode
+
+	partition Dim_ShipMode = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:/Users/LENOVO LOQ/Apps/games/powerBI/PowerBI/data/Dim_ShipMode.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {
+				        {"ShipMode Key", Int64.Type},
+				        {"Ship Mode", type text}
+				    })
+				in
+				    Typed
+

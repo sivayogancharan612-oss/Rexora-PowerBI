@@ -1,0 +1,103 @@
+table Dim_Date
+	lineageTag: 0e4154c2-f483-c180-610c-7271f10ea985
+	dataCategory: Time
+
+	column 'Date Key'
+		dataType: int64
+		lineageTag: 0caed3af-c62e-9e96-5daa-92c52d13b222
+		sourceColumn: Date Key
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: 132e2cad-bfc9-ec5c-821e-e873ff89c885
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day
+		dataType: int64
+		lineageTag: 9410b017-98ba-49fd-fcc5-966a5f5a44e6
+		sourceColumn: Day
+
+	column Month
+		dataType: int64
+		lineageTag: e08efa29-1ef4-f63c-cc03-70bf80ced228
+		sourceColumn: Month
+
+	column 'Month Name'
+		dataType: string
+		lineageTag: 701bd208-ca1b-e819-564f-85ea8173cd6c
+		sourceColumn: Month Name
+		sortByColumn: Month
+
+	column 'Month Short'
+		dataType: string
+		lineageTag: 51d88829-67fa-e8e2-5ec8-7b07b16b9b52
+		sourceColumn: Month Short
+		sortByColumn: Month
+
+	column Quarter
+		dataType: int64
+		lineageTag: a4d9b4dc-c8bd-dce7-fccc-9063d1a79ae4
+		sourceColumn: Quarter
+
+	column Year
+		dataType: int64
+		lineageTag: fa75d1f2-8edc-ca6b-9e29-1940251fc57b
+		sourceColumn: Year
+
+	column 'Day of Week'
+		dataType: string
+		lineageTag: 87465aa9-806a-118c-07ca-f24f69dff953
+		sourceColumn: Day of Week
+
+	column Year-Month
+		dataType: string
+		lineageTag: 55cf47eb-d5ff-1eac-6e58-4f72cac392df
+		sourceColumn: Year-Month
+
+	hierarchy 'Date Hierarchy'
+		lineageTag: 90f4566d-07d1-420b-bea3-0deb8c0ab064
+
+		level Year
+			lineageTag: 4a3c1679-c308-4c2d-ab16-354ad1acb024
+			column: Year
+
+		level Quarter
+			lineageTag: b7d7bf90-7c8f-438f-a7f3-53c865a84dcb
+			column: Quarter
+
+		level 'Month Name'
+			lineageTag: 9d92f067-f2ca-40e8-826c-7a278815b6cf
+			column: 'Month Name'
+
+		level Day
+			lineageTag: cea9b971-eb9e-4f41-90e8-c63d6fdad7ed
+			column: Day
+
+	partition Dim_Date = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:/Users/LENOVO LOQ/Apps/games/powerBI/PowerBI/data/Dim_Date.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {
+				        {"Date Key", Int64.Type},
+				        {"Date", type date},
+				        {"Day", Int64.Type},
+				        {"Month", Int64.Type},
+				        {"Month Name", type text},
+				        {"Month Short", type text},
+				        {"Quarter", Int64.Type},
+				        {"Year", Int64.Type},
+				        {"Day of Week", type text},
+				        {"Year-Month", type text}
+				    })
+				in
+				    Typed
+

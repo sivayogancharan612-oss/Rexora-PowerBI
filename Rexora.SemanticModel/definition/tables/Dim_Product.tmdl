@@ -1,0 +1,60 @@
+table Dim_Product
+	lineageTag: a18c3026-5348-4757-1de3-aca1c7e18bd0
+
+	column 'Product Key'
+		dataType: int64
+		isKey
+		lineageTag: 70770cff-b54d-1f95-7c16-441b26af89ec
+		sourceColumn: Product Key
+
+	column 'Product ID'
+		dataType: string
+		lineageTag: 8a115a0f-ecc9-af46-220c-40f64deb1af7
+		sourceColumn: Product ID
+
+	column 'Product Name'
+		dataType: string
+		lineageTag: bf2128af-1cab-86ec-adce-55870b640375
+		sourceColumn: Product Name
+
+	column Sub-Category
+		dataType: string
+		lineageTag: 51cba9e2-7e92-c07b-b53a-74c46170df15
+		sourceColumn: Sub-Category
+
+	column Category
+		dataType: string
+		lineageTag: 6078f4eb-8fd7-39a0-40ed-e3c5d848b5ef
+		sourceColumn: Category
+
+	hierarchy 'Product Hierarchy'
+		lineageTag: 63ebda46-a9a2-40c2-9262-b5a9ae88843a
+
+		level Category
+			lineageTag: fefa01f4-8624-499e-8257-2b269d6d443a
+			column: Category
+
+		level Sub-Category
+			lineageTag: f8cf8b35-7b45-4bdf-a8c7-149bb6f328bc
+			column: Sub-Category
+
+		level 'Product Name'
+			lineageTag: ca72950c-4380-4928-874c-1d5775ff755e
+			column: 'Product Name'
+
+	partition Dim_Product = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:/Users/LENOVO LOQ/Apps/games/powerBI/PowerBI/data/Dim_Product.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {
+				        {"Product Key", Int64.Type},
+				        {"Product ID", type text},
+				        {"Product Name", type text},
+				        {"Sub-Category", type text},
+				        {"Category", type text}
+				    })
+				in
+				    Typed
+

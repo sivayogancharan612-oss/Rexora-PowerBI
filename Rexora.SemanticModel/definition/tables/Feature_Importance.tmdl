@@ -1,0 +1,31 @@
+table Feature_Importance
+	lineageTag: 016c1b86-a6fb-8d90-6ee9-9846415ee27b
+
+	measure 'Feature Importance' = SUM(Feature_Importance[Importance])
+		formatString: 0.0000
+		lineageTag: e8af1eac-ebfe-4e32-a506-a12d617ee362
+
+	column Feature
+		dataType: string
+		lineageTag: 8d7c7acb-c361-f5b2-3398-ce138bcf4f69
+		sourceColumn: Feature
+
+	column Importance
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 1cc8230b-63ce-5d80-f014-77029a59fa2a
+		sourceColumn: Importance
+
+	partition Feature_Importance = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:/Users/LENOVO LOQ/Apps/games/powerBI/PowerBI/data/Feature_Importance.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {
+				        {"Feature", type text},
+				        {"Importance", type number}
+				    })
+				in
+				    Typed
+

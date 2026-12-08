@@ -1,0 +1,55 @@
+table Loss_By_Discount_Band
+	lineageTag: bad03aa2-a3d9-752f-5dea-160b00f8358e
+
+	measure 'Band Loss Rate' = SUM(Loss_By_Discount_Band[Loss Rate])
+		formatString: 0.0%
+		lineageTag: ea559f98-d553-478a-aa63-27bace603cda
+
+	column 'Discount Band'
+		dataType: string
+		lineageTag: 71df9770-fe3b-b9f8-4198-60769f1891e9
+		sourceColumn: Discount Band
+
+	column Lines
+		dataType: int64
+		lineageTag: 8e6950a6-a3b1-3292-0c34-2210e442cd6b
+		sourceColumn: Lines
+
+	column LossLines
+		dataType: int64
+		lineageTag: a7b558d6-56ed-a32f-5615-ff7e866d032e
+		sourceColumn: LossLines
+
+	column Sales
+		dataType: double
+		lineageTag: 15a23dfd-c282-aa1d-27f0-e3656fa1980d
+		sourceColumn: Sales
+
+	column Profit
+		dataType: double
+		lineageTag: 96ed0654-4581-5b12-8d82-4d03f74ad79f
+		sourceColumn: Profit
+
+	column 'Loss Rate'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 9c4de2dc-e054-6c2c-924e-e9c92d660daf
+		sourceColumn: Loss Rate
+
+	partition Loss_By_Discount_Band = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:/Users/LENOVO LOQ/Apps/games/powerBI/PowerBI/data/Loss_By_Discount_Band.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {
+				        {"Discount Band", type text},
+				        {"Lines", Int64.Type},
+				        {"LossLines", Int64.Type},
+				        {"Sales", type number},
+				        {"Profit", type number},
+				        {"Loss Rate", type number}
+				    })
+				in
+				    Typed
+

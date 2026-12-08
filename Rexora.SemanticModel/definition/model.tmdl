@@ -1,0 +1,23 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Fact_Sales","Dim_Customer","Dim_Date","Dim_Geography","Dim_Product","Dim_ShipMode","Model_Metrics","Feature_Importance","Loss_By_Discount_Band","Loss_By_Category"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Fact_Sales
+ref table Dim_Customer
+ref table Dim_Date
+ref table Dim_Geography
+ref table Dim_Product
+ref table Dim_ShipMode
+ref table Model_Metrics
+ref table Feature_Importance
+ref table Loss_By_Discount_Band
+ref table Loss_By_Category
+

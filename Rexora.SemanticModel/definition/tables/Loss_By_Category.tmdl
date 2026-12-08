@@ -1,0 +1,55 @@
+table Loss_By_Category
+	lineageTag: 4c3d4813-a651-1697-0430-496d8577deae
+
+	measure 'Category Loss Rate' = SUM(Loss_By_Category[Loss Rate])
+		formatString: 0.0%
+		lineageTag: fcc6b9d8-c39f-411f-bac0-a4dde22d00b8
+
+	column Category
+		dataType: string
+		lineageTag: 714d968d-13c5-e97c-59fc-bae8c24b076c
+		sourceColumn: Category
+
+	column Lines
+		dataType: int64
+		lineageTag: be019327-ff21-b2b8-ad68-7be64d1dc4aa
+		sourceColumn: Lines
+
+	column LossLines
+		dataType: int64
+		lineageTag: 5018241a-4c17-6636-267d-dc967db9ba37
+		sourceColumn: LossLines
+
+	column Sales
+		dataType: double
+		lineageTag: 5421741c-b8b7-fbab-ac13-9a1f728b5209
+		sourceColumn: Sales
+
+	column Profit
+		dataType: double
+		lineageTag: 7d9bcf7c-5b44-b21b-dfaf-9cc854b8a776
+		sourceColumn: Profit
+
+	column 'Loss Rate'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: f0e333f0-ea07-e042-c6df-14dc8f263900
+		sourceColumn: Loss Rate
+
+	partition Loss_By_Category = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:/Users/LENOVO LOQ/Apps/games/powerBI/PowerBI/data/Loss_By_Category.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {
+				        {"Category", type text},
+				        {"Lines", Int64.Type},
+				        {"LossLines", Int64.Type},
+				        {"Sales", type number},
+				        {"Profit", type number},
+				        {"Loss Rate", type number}
+				    })
+				in
+				    Typed
+

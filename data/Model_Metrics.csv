@@ -1,0 +1,4 @@
+Model,accuracy,precision_loss_class,recall_loss_class,f1_loss_class,best_params,confusion_matrix
+Decision Tree,0.9175,0.7137,0.9332,0.8088,"{'max_depth': None, 'min_samples_leaf': 10}","[[1485, 140], [25, 349]]"
+Random Forest,0.918,0.716,0.9305,0.8093,"{'max_depth': None, 'min_samples_leaf': 5}","[[1487, 138], [26, 348]]"
+Logistic Regression,0.918,0.7083,0.9545,0.8132,{'C': 10.0},"[[1478, 147], [17, 357]]"
